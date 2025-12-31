@@ -1,6 +1,5 @@
 import os
 import uuid
-import sqlite3
 from datetime import date, datetime, timedelta
 
 from flask import Flask, render_template, request, redirect, url_for, session, flash
@@ -21,19 +20,21 @@ except Exception:
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "secret123")
 
-BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
-DB_PATH = os.path.join(INSTANCE_DIR, "todo.db")
-os.makedirs(INSTANCE_DIR, exist_ok=True)
+# ✅ Render Postgres: DATABASE_URL kullan
+db_url = os.environ.get("DATABASE_URL", "").strip()
+print("DATABASE_URL from ENV:", db_url)  # Render Logs'ta görmek için (istersen sonra kaldır)
 
-# Preflight: DB açılabiliyor mu?
-try:
-    con = sqlite3.connect(DB_PATH)
-    con.close()
-except Exception as e:
-    raise RuntimeError(f"SQLite cannot open database at {DB_PATH} → {e}")
+if not db_url:
+    raise RuntimeError(
+        "DATABASE_URL environment variable is missing. "
+        "Render → Web Service → Environment Variables kısmına DATABASE_URL ekle."
+    )
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + DB_PATH
+# SQLAlchemy bazı ortamlarda postgres:// ile sorun çıkarabiliyor → postgresql:// yap
+if db_url.startswith("postgres://"):
+    db_url = db_url.replace("postgres://", "postgresql://", 1)
+
+app.config["SQLALCHEMY_DATABASE_URI"] = db_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db = SQLAlchemy(app)
@@ -57,6 +58,10 @@ class Task(db.Model):
     due_date = db.Column(db.Date, nullable=True)
     status = db.Column(db.String(50), default="pending")  # pending / completed
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+
+# ✅ İlk açılışta tabloları oluştur (en kolay yöntem)
+with app.app_context():
+    db.create_all()
 
 # ---------------- LOGIN LOADER ----------------
 
@@ -335,8 +340,5 @@ def delete_task(task_id):
 # ---------------- RUN ----------------
 
 if __name__ == "__main__":
-    import os
-
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port, debug=False)
-
