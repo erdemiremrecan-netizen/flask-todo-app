@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Add Task{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-head">
+    <h1 class="h1">Task Title</h1>
+  </div>
+
+  <form method="POST" class="form">
+    <input class="input" type="text" name="title" placeholder="e.g. Pay rent" required>
+
+    <div class="actions">
+      <a class="btn btn-ghost" href="{{ url_for('index') }}">Cancel</a>
+      <button class="btn btn-primary" type="submit">Next</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

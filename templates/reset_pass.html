@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Reset Password{% endblock %}
+
+{% block content %}
+<div class="panel auth">
+  <div class="panel-head">
+    <h1 class="h1">Choose a new password</h1>
+    <p class="sub">Make it something you’ll remember</p>
+  </div>
+
+  <form method="POST" class="form">
+    <label class="label">New password</label>
+    <input class="input" type="password" name="password" placeholder="Min 6 characters" required>
+
+    <label class="label">Repeat new password</label>
+    <input class="input" type="password" name="password2" placeholder="Repeat password" required>
+
+    <button class="btn btn-primary btn-full" type="submit">Update password</button>
+
+    <div class="links">
+      <a href="{{ url_for('login') }}">Back to login</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

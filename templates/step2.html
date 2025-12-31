@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Select Priority{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-head">
+    <h1 class="h1">Priority</h1>
+  </div>
+
+  <form method="POST" class="form">
+    <div class="radio-group">
+      <label class="radio"><input type="radio" name="priority" value="High" required> <span>High</span></label>
+      <label class="radio"><input type="radio" name="priority" value="Medium" checked> <span>Medium</span></label>
+      <label class="radio"><input type="radio" name="priority" value="Low"> <span>Low</span></label>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-ghost" href="{{ url_for('add_step1') }}">Back</a>
+      <button class="btn btn-primary" type="submit">Next</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

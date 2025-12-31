@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Your Tasks{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+  <div class="filters">
+    <a class="pill {% if range_filter == 'all' %}active{% endif %}" href="{{ url_for('index', range='all') }}">All</a>
+    <a class="pill {% if range_filter == 'today' %}active{% endif %}" href="{{ url_for('index', range='today') }}">Today</a>
+    <a class="pill {% if range_filter == 'week' %}active{% endif %}" href="{{ url_for('index', range='week') }}">This Week</a>
+    <a class="pill {% if range_filter == 'month' %}active{% endif %}" href="{{ url_for('index', range='month') }}">This Month</a>
+    <a class="pill {% if range_filter == 'completed' %}active{% endif %}" href="{{ url_for('index', range='completed') }}">Completed</a>
+  </div>
+
+  <a class="fab" href="{{ url_for('add_step1') }}" title="Add new task">+</a>
+</div>
+
+{% if tasks|length == 0 %}
+  <div class="empty">
+    <div class="empty-title">No tasks here.</div>
+    <div class="empty-sub">Tap the <b>+</b> to add a new task.</div>
+  </div>
+{% endif %}
+
+<div class="list">
+  {% for task in tasks %}
+  <article class="card {% if task.status == 'completed' %}is-done{% endif %}">
+    <div class="left">
+      <label class="check" title="Toggle task status">
+        <input type="checkbox"
+               {% if task.status == 'completed' %}checked{% endif %}
+               onchange="window.location.href='{{ url_for('toggle_task', task_id=task.id) }}?range={{ range_filter }}'">
+        <span class="box"></span>
+      </label>
+
+      <a class="icon danger"
+         href="{{ url_for('delete_task', task_id=task.id) }}?range={{ range_filter }}"
+         onclick="return confirm('Delete this task?')"
+         title="Delete">🗑</a>
+    </div>
+
+    <div class="main">
+      <div class="row">
+        <h3 class="title">{{ task.title }}</h3>
+
+        <div class="badges">
+          <span class="badge">
+            {% if task.priority_rank == 1 %}High{% elif task.priority_rank == 2 %}Medium{% else %}Low{% endif %}
+          </span>
+
+          <span class="badge {% if task.status=='completed' %}badge-done{% else %}badge-pending{% endif %}">
+            {% if task.status=='completed' %}✔ Completed{% else %}⏳ Pending{% endif %}
+          </span>
+        </div>
+      </div>
+
+      <div class="meta">
+        <span class="meta-label">Due</span>
+        <span class="meta-value">{{ task.due_date if task.due_date else "No date" }}</span>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% endblock %}

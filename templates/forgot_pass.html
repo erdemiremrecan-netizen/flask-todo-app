@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Forgot Password{% endblock %}
+
+{% block content %}
+<div class="panel auth">
+  <div class="panel-head">
+    <h1 class="h1">Reset your password</h1>
+    <p class="sub">Enter your email to generate a reset link</p>
+  </div>
+
+  <form method="POST" class="form">
+    <label class="label">Email</label>
+    <input class="input" type="email" name="email" placeholder="you@email.com" required>
+
+    <button class="btn btn-primary btn-full" type="submit">Generate link</button>
+
+    <div class="links">
+      <a href="{{ url_for('login') }}">Back to login</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

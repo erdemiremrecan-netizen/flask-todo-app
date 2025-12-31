@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="panel auth">
+  <div class="panel-head">
+    <h1 class="h1">Create account</h1>
+    <p class="sub">It takes less than a minute</p>
+  </div>
+
+  <form method="POST" class="form">
+    <label class="label">Email</label>
+    <input class="input" type="email" name="email" placeholder="you@email.com" required>
+
+    <label class="label">Username</label>
+    <input class="input" type="text" name="username" placeholder="Pick a username" required>
+
+    <label class="label">Password</label>
+    <input class="input" type="password" name="password" placeholder="Min 6 characters" required>
+
+    <button class="btn btn-primary btn-full" type="submit">Register</button>
+
+    <div class="links">
+      <a href="{{ url_for('login') }}">Already have an account?</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
